@@ -1,36 +1,230 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>How does the Internet work? — Field Notes</title>
-<style>
-:root{--paper:#f5f1e7;--ink:#202a32;--blue:#315f79;--red:#d86c4d;--yellow:#e8c66b;--green:#71917d;--line:#d8d1c2}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Georgia,serif}.wrap{max-width:1120px;margin:auto;padding:0 28px}
-nav,footer{display:flex;justify-content:space-between;gap:20px;padding:22px 0;border-bottom:1px solid var(--line);font:11px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase}.links{display:flex;gap:22px}.links a{color:inherit;text-decoration:none}
-.hero{padding:75px 0 65px;display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}.eyebrow{font:700 11px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}h1,h2,h3{font-weight:400;line-height:1.06;margin:0 0 18px}h1{font-size:clamp(48px,7vw,88px);letter-spacing:-.055em}h1 em{color:var(--blue);font-style:normal}.lede{font-size:19px;color:#596168;max-width:520px}.btn{display:inline-block;background:var(--blue);color:white;padding:13px 20px;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;margin-top:12px;border-radius:3px}
-.art{min-height:360px;background:#e9e3d5;border:1px solid var(--line);display:grid;place-items:center;position:relative;overflow:hidden}.orbit{width:250px;height:250px;border:1px dashed #9ca7a3;border-radius:50%;position:absolute}.orbit:before,.orbit:after{content:"";position:absolute;inset:35px;border:1px dashed #9ca7a3;border-radius:50%}.orbit:after{inset:75px}.planet{width:112px;height:112px;border-radius:50%;background:var(--blue);box-shadow:inset -16px -12px #23465b;z-index:1}.planet:after{content:"";display:block;width:40px;height:12px;border:5px solid var(--yellow);border-radius:50%;transform:rotate(-25deg);margin:45px auto}.node{position:absolute;z-index:2;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:700 11px Arial,sans-serif}.n1{background:var(--red);color:white;top:45px;left:48px}.n2{background:var(--yellow);right:42px;top:85px}.n3{background:var(--green);color:white;bottom:35px;left:82px}.art small{position:absolute;bottom:13px;right:14px;font:10px Arial;letter-spacing:.12em;text-transform:uppercase;color:#69716e}
-section{padding:68px 0;border-top:1px solid var(--line)}.head{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:32px}h2{font-size:clamp(36px,5vw,58px);letter-spacing:-.04em}.head p{max-width:380px;color:#657078;margin:0}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.step{background:#ebe5d8;border:1px solid var(--line);padding:20px;min-height:195px}.num{font:700 11px Arial;color:var(--red);letter-spacing:.15em}.step h3{font-size:24px;margin:23px 0 9px}.step p,.concept p{font-size:14px;color:#657078;margin:0}
-.demo{background:#202f39;color:var(--paper);padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:30px;border-radius:4px}.demo h3{font-size:32px}.demo p{color:#c1c9c8}.bar{display:flex;background:var(--paper);padding:7px;gap:8px;border-radius:3px}.bar input{border:0;background:transparent;min-width:0;flex:1;padding:8px;font:15px Georgia}.bar button{border:0;background:var(--red);color:white;padding:0 16px;font-weight:bold;cursor:pointer}#result{min-height:48px;color:#f1d88b;font-size:14px;margin-top:14px}.route{display:grid;align-content:center;gap:13px}.route div{font:13px Arial;color:#d6dedb}.route b{display:block}.route small{color:#9eaeaa}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.concept{padding:22px;background:#eee8dc;border-top:3px solid var(--blue)}.concept:nth-child(2){border-color:var(--red)}.concept:nth-child(3){border-color:var(--green)}.concept h3{font-size:28px;margin:12px 0}
-.quiz{background:#e8e1d3;padding:30px;display:grid;grid-template-columns:.8fr 1.2fr;gap:30px}.quiz h2{font-size:42px}.question{font-size:20px;margin-bottom:16px}.answers{display:grid;gap:9px}.answers button{background:transparent;border:1px solid #bdb6a8;text-align:left;padding:12px;font:15px Georgia;cursor:pointer}.answers button.correct{background:#dce6dc;border-color:var(--green)}.answers button.wrong{background:#f1ddd5;border-color:var(--red)}#feedback{font:12px Arial;color:var(--blue);margin-top:12px;min-height:20px}
-footer{border-bottom:0;border-top:1px solid var(--line);color:#727a77;margin-top:30px}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding:50px 0}.head{display:block}.head p{margin-top:12px}.steps{grid-template-columns:1fr 1fr}.demo,.quiz{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.links{gap:12px}.art{min-height:300px}}
-@media(max-width:430px){.wrap{padding:0 18px}.steps{grid-template-columns:1fr}.demo{padding:20px}nav{font-size:9px}}
-</style></head>
-<body><div class="wrap">
-<nav><strong>FIELD NOTES / 001</strong><div class="links"><a href="#journey">The journey</a><a href="#ideas">Key ideas</a><a href="#quiz">Quick quiz</a></div></nav>
-<header class="hero"><div><div class="eyebrow">A curious kid's guide</div><h1>How does the <em>Internet</em> work?</h1><p class="lede">A website can be on the other side of the world, yet appear on your screen in seconds. Follow the tiny messages that make it happen.</p><a class="btn" href="#journey">Follow a request ↓</a></div><div class="art" aria-label="Planet connected to network nodes"><div class="orbit"></div><div class="planet"></div><div class="node n1">YOU</div><div class="node n2">DNS</div><div class="node n3">SERVER</div><small>A world of connected computers</small></div></header>
-<section id="journey"><div class="head"><div><div class="eyebrow">01 / The journey</div><h2>What happens after<br>you press Enter?</h2></div><p>Your device finds the right computer, asks for a page, and brings the answer back.</p></div><div class="steps">
-<article class="step"><div class="num">STEP 01</div><h3>You type a URL</h3><p>A URL is a page's address, like a street address tells you where a house is.</p></article>
-<article class="step"><div class="num">STEP 02</div><h3>DNS looks it up</h3><p>DNS finds the numerical IP address connected to the website name.</p></article>
-<article class="step"><div class="num">STEP 03</div><h3>A server answers</h3><p>Your browser contacts the website's server and asks it to send the page.</p></article>
-<article class="step"><div class="num">STEP 04</div><h3>Data comes home</h3><p>The page travels back in small packets. Your browser puts it together.</p></article></div></section>
-<section><div class="demo"><div><div class="eyebrow" style="color:#e8c66b">Try it / mini simulation</div><h3>Send a pretend<br>website request.</h3><p>Type a website name. This model walks through the steps. It does not connect to the real internet.</p><div class="bar"><input id="site" value="example.com" aria-label="Website name"><button id="send">Go</button></div><div id="result" aria-live="polite">Ready when you are. Press Go.</div></div><div class="route"><div>① <b>Your browser</b><small>“I would like this website, please.”</small></div><div>② <b>DNS directory</b><small>“Here's the server's IP address.”</small></div><div>③ <b>Website server</b><small>“Here are the page files.”</small></div><div>④ <b>Your screen</b><small>Your browser builds the page.</small></div></div></div></section>
-<section id="ideas"><div class="head"><div><div class="eyebrow">02 / The building blocks</div><h2>Three things to know</h2></div><p>These ideas work together when you visit a website, watch a video, or send a message.</p></div><div class="cards"><article class="concept"><div class="eyebrow">The address book</div><h3>DNS</h3><p>Domain Name System. It translates a memorable name into an IP address computers use to find each other.</p></article><article class="concept"><div class="eyebrow">The computer that helps</div><h3>Servers</h3><p>A server stores or provides things—like a website's pictures, text, and code—when another computer asks.</p></article><article class="concept"><div class="eyebrow">The little parcels</div><h3>Data packets</h3><p>Information is split into small chunks called packets. They travel across networks and are put back together.</p></article></div></section>
-<section id="quiz"><div class="quiz"><div><div class="eyebrow">03 / Check what stuck</div><h2>One quick<br>question.</h2><p style="color:#66716e">No grades here. Just see what you remember.</p></div><div><div class="question">What does DNS help your device find?</div><div class="answers"><button data-answer="a">A. The website's IP address</button><button data-answer="b">B. The colour of your screen</button><button data-answer="c">C. Your Wi-Fi password</button></div><div id="feedback" aria-live="polite"></div></div></div></section>
-<footer><span>Made for curious minds</span><span>Keep asking how things work · 001</span></footer></div>
-<script>
-const send=document.querySelector('#send'),site=document.querySelector('#site'),result=document.querySelector('#result');
-send.addEventListener('click',()=>{const name=site.value.trim().replace(/^https?:\\/\\//,'').replace(/\\/.*$/,'');if(!name){result.textContent='Type a website name first.';return;}const stages=[`Your browser prepares a request for ${name}…`,`DNS looks up the IP address for ${name}…`,'A server receives the request and sends the page files…','Packets arrive and your browser puts the page together. Done!'];let i=0;result.textContent=stages[0];send.disabled=true;send.textContent='Sending…';const timer=setInterval(()=>{i++;result.textContent=stages[i];if(i===stages.length-1){clearInterval(timer);send.disabled=false;send.textContent='Go';}},950);});
-document.querySelectorAll('.answers button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.answers button').forEach(b=>b.classList.remove('correct','wrong'));const f=document.querySelector('#feedback');if(btn.dataset.answer==='a'){btn.classList.add('correct');f.textContent='That’s it! DNS matches a website name to its IP address.';}else{btn.classList.add('wrong');f.textContent='Not quite. DNS helps find a website’s IP address.';}}));
-</script></body></html>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How Does the Internet Work?</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <header class="navbar">
+    <a href="#" class="logo">THE INTERNET, EXPLAINED.</a>
+
+    <nav>
+      <a href="#explore">Explore</a>
+      <a href="#simulation">Simulation</a>
+      <a href="#quiz">Quiz</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">A DIGITAL FIELD GUIDE · 01</p>
+
+      <h1>
+        How does the<br>
+        <span>Internet work?</span>
+      </h1>
+
+      <p class="intro">
+        We use the internet almost every day, but what actually happens
+        when we open a website? Follow the journey of information and
+        find out how computers communicate across the world.
+      </p>
+
+      <a href="#explore" class="primary-button">Start exploring ↓</a>
+
+      <div class="network-art" aria-label="Illustration showing connected computers">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="network-node node-one">YOU</div>
+        <div class="network-node node-two">DNS</div>
+        <div class="network-node node-three">SERVER</div>
+        <div class="network-node node-four">WORLD</div>
+        <div class="network-center">∞</div>
+        <div class="network-line line-one"></div>
+        <div class="network-line line-two"></div>
+        <div class="network-line line-three"></div>
+        <p class="art-caption">ONE NETWORK. BILLIONS OF CONNECTIONS.</p>
+      </div>
+    </section>
+
+    <section class="section" id="explore">
+      <p class="eyebrow">01 — THE BASICS</p>
+      <h2>What actually happens?</h2>
+
+      <p class="section-intro">
+        The internet connects computers and devices all over the world.
+        They share information by sending requests and responding to
+        one another. Here are the main steps behind opening a website.
+      </p>
+
+      <div class="steps">
+        <article class="step-card">
+          <span class="step-number">01</span>
+          <div class="step-icon">⌨</div>
+          <h3>You make a request</h3>
+          <p>
+            It starts when you enter a website address into your browser.
+            This tells your device which website you want to visit.
+          </p>
+        </article>
+
+        <article class="step-card">
+          <span class="step-number">02</span>
+          <div class="step-icon">⌕</div>
+          <h3>DNS finds the address</h3>
+          <p>
+            Computers use IP addresses to identify devices. DNS looks
+            up the address connected to the website name you entered.
+          </p>
+        </article>
+
+        <article class="step-card">
+          <span class="step-number">03</span>
+          <div class="step-icon">▤</div>
+          <h3>The server responds</h3>
+          <p>
+            Your browser sends a request to the web server. The server
+            responds by sending the files and information needed for
+            the website.
+          </p>
+        </article>
+
+        <article class="step-card">
+          <span class="step-number">04</span>
+          <div class="step-icon">↗</div>
+          <h3>Your page appears</h3>
+          <p>
+            Your browser receives the information, processes the files
+            and puts everything together so you can view the website.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="simulation-section" id="simulation">
+      <p class="eyebrow">02 — TRY IT YOURSELF</p>
+      <h2>Send a request.</h2>
+
+      <p class="section-intro">
+        Now that you know the basics, try it out. Enter a website
+        address below and follow the different stages of its journey.
+      </p>
+
+      <div class="simulator">
+        <label for="website">WEBSITE ADDRESS</label>
+
+        <div class="address-bar">
+          <span>https://</span>
+          <input id="website" type="text" placeholder="example.com" autocomplete="off">
+          <button id="start-button" type="button">Go →</button>
+        </div>
+
+        <div class="journey">
+          <div class="journey-line"></div>
+
+          <div class="journey-stage active" data-stage="0">
+            <span class="stage-dot">1</span>
+            <div>
+              <h3>Your browser</h3>
+              <p>Waiting for a website address.</p>
+            </div>
+            <span class="stage-status">WAITING</span>
+          </div>
+
+          <div class="journey-stage" data-stage="1">
+            <span class="stage-dot">2</span>
+            <div>
+              <h3>DNS lookup</h3>
+              <p>Finding the website's IP address.</p>
+            </div>
+            <span class="stage-status">WAITING</span>
+          </div>
+
+          <div class="journey-stage" data-stage="2">
+            <span class="stage-dot">3</span>
+            <div>
+              <h3>Web server</h3>
+              <p>Sending a request to the server.</p>
+            </div>
+            <span class="stage-status">WAITING</span>
+          </div>
+
+          <div class="journey-stage" data-stage="3">
+            <span class="stage-dot">4</span>
+            <div>
+              <h3>Data packets</h3>
+              <p>Information travels back to your device.</p>
+            </div>
+            <span class="stage-status">WAITING</span>
+          </div>
+
+          <div class="journey-stage" data-stage="4">
+            <span class="stage-dot">5</span>
+            <div>
+              <h3>Website loaded</h3>
+              <p>Your browser puts the page together.</p>
+            </div>
+            <span class="stage-status">WAITING</span>
+          </div>
+        </div>
+
+        <p id="simulation-message" class="simulation-message" aria-live="polite">
+          Enter a website address to begin.
+        </p>
+
+        <button id="reset-button" class="text-button" type="button">
+          Reset simulation ↺
+        </button>
+      </div>
+
+      <p class="note">
+        This is a simplified educational simulation. It shows the
+        general process but does not make a real connection to the
+        website you enter.
+      </p>
+    </section>
+
+    <section class="section quiz-section" id="quiz">
+      <p class="eyebrow">03 — CHECK YOUR KNOWLEDGE</p>
+      <h2>Quick knowledge check.</h2>
+
+      <p class="section-intro">
+        You've explored how the internet works. Let's see how much
+        you've picked up along the way.
+      </p>
+
+      <div class="quiz-card">
+        <div class="quiz-top">
+          <span id="question-count">QUESTION 1 OF 5</span>
+          <span id="score-display">SCORE: 0</span>
+        </div>
+
+        <div class="progress-track">
+          <div id="quiz-progress"></div>
+        </div>
+
+        <h3 id="question">What does DNS do?</h3>
+        <div id="answers" class="answers"></div>
+        <p id="quiz-feedback" aria-live="polite"></p>
+
+        <button id="next-button" class="primary-button" type="button" disabled>
+          Next question →
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>THE INTERNET, EXPLAINED.</p>
+    <p>A small guide to a very big network.</p>
+  </footer>
+
+</body>
+</html>
